@@ -1,42 +1,44 @@
 const fs = require('fs');
 const path = require('path');
 
-// 1. Define the path to the database ONCE
+// Point to urls.json in the data folder or root
 const filePath = path.join(__dirname, '../urls.json');
 
-// 2. The Read Function (Already merged)
+// 1. READ Helper
 function getAllUrls() {
     try {
-        if (!fs.existsSync(filePath)) {
-            return [];
-        }
+        if (!fs.existsSync(filePath)) return [];
         const data = fs.readFileSync(filePath, 'utf8');
-        if (!data.trim()) {
-            return [];
-        }
-        return JSON.parse(data);
+        return data.trim() ? JSON.parse(data) : [];
     } catch (error) {
-        console.error("Error reading URLs:", error);
-        return [];
+        return []; // Return empty array if file breaks
     }
 }
 
+// 2. FIND Logic (Babatundey's part)
 const findUrlById = (id) => {
-    try {
-        const urls = getAllUrls(); // Reuse the helper above!
-        
-        // Find the specific URL
-        const result = urls.find(url => url.shortId === id || url.id === id);
-        
-        if (!result) {
-            console.log(`ID "${id}" not found`);
-            return null;
-        }
-        return result;
-    } catch (error) {
-        console.error("Error finding URL:", error);
-        return null;
-    }
+    const urls = getAllUrls();
+    // Look for the ID
+    return urls.find(url => url.id === id || url.shortId === id);
 };
 
-module.exports = { getAllUrls, findUrlById };
+// 3. SAVE Logic (The part Michealizzy missed)
+const saveUrl = (originalUrl, shortId) => {
+    const urls = getAllUrls();
+    
+    const newUrl = {
+        id: shortId,
+        originalUrl,
+        createdAt: new Date().toISOString(),
+        clicks: 0
+    };
+
+    urls.push(newUrl);
+    
+    // Save back to file
+    fs.writeFileSync(filePath, JSON.stringify(urls, null, 2));
+    return newUrl;
+};
+
+// Export all 3
+module.exports = { getAllUrls, findUrlById, saveUrl };

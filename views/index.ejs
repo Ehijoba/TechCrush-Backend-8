@@ -1,9 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/style.css" />
-    <title>Input Form</title>
-  </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>URL Shortener</title>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-title">
+            <h1>URL Shortener</h1>
+        </div>
+        
+        <form action="/shorten" method="POST" style="padding: 20px;">
+            <input type="url" name="originalUrl" placeholder="Enter a long URL here..." required 
+                style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+            
+            <button type="submit" 
+                style="width: 100%; padding: 10px; background-color: #38bdf8; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">
+                Shorten URL
+            </button>
+        </form>
+
+        <% if (shortenedUrl) { %>
+            <div style="padding: 20px; background-color: #f0fdf4; border-top: 1px solid #eee; text-align: center;">
+                <p style="color: #166534; margin-bottom: 5px;">Success! Here is your short link:</p>
+                <a href="<%= shortenedUrl %>" target="_blank" style="color: #38bdf8; font-weight: bold; font-size: 18px;">
+                    <%= shortenedUrl %>
+                </a>
+            </div>
+        <% } %>
+
+        <% if (error) { %>
+            <div style="padding: 20px; background-color: #fef2f2; border-top: 1px solid #eee; text-align: center;">
+                <p style="color: #991b1b;"><%= error %></p>
+            </div>
+        <% } %>
+    </div>
+</body>
 </html>
